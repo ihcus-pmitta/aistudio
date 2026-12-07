@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-dainty: 'Beau Regular', 'Beau', 'Enriqueta', 'Scope One', Georgia, serif;
+    --font-creative: 'Soria', 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+    --font-botanical-display: 'Sacramento', 'Caveat', cursive;
+    --font-botanical: 'Playwrite DE Grund', 'Caveat', 'Plus Jakarta Sans', sans-serif;
+    --font-cyberpunk-display: 'Chakra Petch', 'Space Grotesk', sans-serif;
+    --font-cyberpunk: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-dainty {
+  font-family: var(--font-dainty);
+}
+
+.font-creative {
+  font-family: var(--font-creative);
+}
+
+.font-botanical-display {
+  font-family: var(--font-botanical-display);
+  font-size: 1.25em;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+}
+
+.font-botanical {
+  font-family: var(--font-botanical);
+}
+
+.font-cyberpunk-display {
+  font-family: var(--font-cyberpunk-display);
+  letter-spacing: 0.03em;
+}
+
+.font-cyberpunk {
+  font-family: var(--font-cyberpunk);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Task completion check-off & strike-through animations */
+@keyframes taskCheckPop {
+  0% {
+    transform: scale(0.86);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes taskCheckRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes taskCheckStroke {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes taskStrikeSweep {
+  0% {
+    background-size: 0% 1.5px;
+    opacity: 1;
+  }
+  100% {
+    background-size: 100% 1.5px;
+    opacity: 0.58;
+  }
+}
+
+@keyframes taskRowCompleteExit {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+.task-check-pop {
+  position: relative;
+  animation: taskCheckPop 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.task-check-pop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  pointer-events: none;
+  z-index: -1;
+  animation: taskCheckRing 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.task-check-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: taskCheckStroke 240ms cubic-bezier(0.16, 1, 0.3, 1) 50ms forwards;
+}
+
+.task-strike-animate {
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 54%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  animation: taskStrikeSweep 300ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
+}
+
+.task-row-completing {
+  animation: taskRowCompleteExit 200ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-check-pop,
+  .task-check-pop::after,
+  .task-check-stroke,
+  .task-strike-animate,
+  .task-row-completing {
+    animation: none !important;
+  }
+
+  .task-check-stroke {
+    stroke-dashoffset: 0;
+  }
+
+  .task-strike-animate {
+    background-size: 100% 1.5px;
+    opacity: 0.58;
+  }
+}
+
+/* Official Google Sign-In button styles */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  height: 38px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.24), 0 1px 3px 1px rgba(60, 64, 67, 0.12);
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 18px;
+  margin-right: 10px;
+  min-width: 18px;
+  width: 18px;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

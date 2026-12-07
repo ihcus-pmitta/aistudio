@@ -1,0 +1,6 @@
+{
+  "name": "Reminder Notepad",
+  "description": "Personal reminder notepad with custom per-task ringtones, recurring alarms, Google Calendar sync, and Botanical, Art Deco, and ultra-light Plain gradient themes.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
